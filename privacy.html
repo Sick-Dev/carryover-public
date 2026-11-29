@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carryover · Privacy policy</title>
+<style>
+  :root { color-scheme: dark light; }
+  body { margin: 0; background: #141a27; color: #f3efe6; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; }
+  ul { list-style: none; padding: 0; columns: 2; }
+  li { padding: .5rem 0; }
+  a { color: #9cc2ff; }
+  a:hover { color: #c7dcff; }
+  @media (prefers-color-scheme: light) {
+    body { background: #faf7f0; color: #1a2133; }
+    a { color: #1f5fbf; }
+    a:hover { color: #133f80; }
+  }
+</style>
+<script>
+  // Straight to the policy in the reader's language, as the game picks its words (WordsLanguage): Chinese by script,
+  // Portuguese as Brazil writes it, English for any other. The list below stays for a browser without scripts.
+  (function () {
+    var codes = ["en", "es", "ca", "fr", "de", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "id", "vi", "ja", "ko", "zh-Hans", "zh-Hant"];
+    function pick(tag) {
+      var parts = tag.replace(/_/g, '-').toLowerCase().split('-');
+      var wanted = parts[0];
+      if (wanted === 'zh') {
+        var rest = parts.slice(1);
+        var traditional = rest.indexOf('hant') >= 0 || (rest.indexOf('hans') < 0 && ['tw', 'hk', 'mo'].some(function (r) { return rest.indexOf(r) >= 0; }));
+        wanted = traditional ? 'zh-hant' : 'zh-hans';
+      } else if (wanted === 'pt') {
+        wanted = 'pt-br';
+      }
+      for (var i = 0; i < codes.length; i++) if (codes[i].toLowerCase() === wanted) return codes[i];
+      return null;
+    }
+    var asked = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+    for (var i = 0; i < asked.length; i++) {
+      var found = pick(asked[i]);
+      if (found) { location.replace('privacy/' + found + '.html'); return; }
+    }
+    location.replace('privacy/en.html');
+  })();
+</script>
+</head>
+<body>
+<main>
+<h1>Carryover · Privacy policy</h1>
+<ul>
+<li><a href="privacy/en.html" lang="en" hreflang="en">English</a></li>
+<li><a href="privacy/es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="privacy/ca.html" lang="ca" hreflang="ca">Català</a></li>
+<li><a href="privacy/fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="privacy/de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="privacy/it.html" lang="it" hreflang="it">Italiano</a></li>
+<li><a href="privacy/pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a></li>
+<li><a href="privacy/nl.html" lang="nl" hreflang="nl">Nederlands</a></li>
+<li><a href="privacy/pl.html" lang="pl" hreflang="pl">Polski</a></li>
+<li><a href="privacy/ru.html" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="privacy/uk.html" lang="uk" hreflang="uk">Українська</a></li>
+<li><a href="privacy/tr.html" lang="tr" hreflang="tr">Türkçe</a></li>
+<li><a href="privacy/id.html" lang="id" hreflang="id">Bahasa Indonesia</a></li>
+<li><a href="privacy/vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+<li><a href="privacy/ja.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="privacy/ko.html" lang="ko" hreflang="ko">한국어</a></li>
+<li><a href="privacy/zh-Hans.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+<li><a href="privacy/zh-Hant.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+</ul>
+</main>
+</body>
+</html>
